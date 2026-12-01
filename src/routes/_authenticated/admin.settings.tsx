@@ -65,6 +65,7 @@ function AdminSettings() {
   return (
     <div className="max-w-2xl space-y-3">
       <BettingLimits settings={settings} />
+      <ExchangeRates settings={settings} />
       <div className="flex items-center justify-between gap-2 pt-4">
         <div>
           <h1 className="font-semibold">Deposit bank accounts</h1>
@@ -108,6 +109,47 @@ function AdminSettings() {
 }
 
 /** House-risk controls: minimum/maximum stake, maximum ticket payout and smooth combo-odds reduction. */
+function ExchangeRates({ settings }: { settings: AppSettings }) {
+  const queryClient = useQueryClient();
+  const [convert, setConvert] = useState("");
+  const [withdraw, setWithdraw] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    setConvert(String(settings.usdt_convert_rate ?? 20.5));
+    setWithdraw(String(settings.usdt_withdraw_rate ?? 21));
+  }, [settings.usdt_convert_rate, settings.usdt_withdraw_rate]);
+
+  async function save() {
+    const c = Number(convert), w = Number(withdraw);
+    if (!(c > 0 && w > 0)) return toast.error("Rates must be above 0.");
+    if (c > w) return toast.error("Deposit conversion rate should not be higher than the withdrawal rate.");
+    setBusy(true);
+    for (const [key, value] of [["usdt_convert_rate", c], ["usdt_withdraw_rate", w]] as const) {
+      const { error } = await supabase.rpc("admin_update_setting", { _key: key, _value: Math.round(value * 100) / 100 });
+      if (error) { setBusy(false); return toast.error(parseRpcError(error).message); }
+    }
+    setBusy(false);
+    toast.success("Exchange rates saved");
+    queryClient.invalidateQueries({ queryKey: ["settings"] });
+  }
+
+  return (
+    <div className="space-y-3 rounded-lg border border-border bg-card p-4">
+      <div>
+        <h2 className="font-semibold">USDT exchange rates</h2>
+        <p className="text-xs text-muted-foreground">MVR for 1 USDT. The conversion rate is used when a USDT balance is changed to MVR; the withdrawal rate is used for payouts.</p>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-1.5"><Label>Conversion rate (deposits)</Label>
+          <Input inputMode="decimal" value={convert} onChange={(e) => setConvert(e.target.value)} /></div>
+        <div className="space-y-1.5"><Label>Withdrawal rate</Label>
+          <Input inputMode="decimal" value={withdraw} onChange={(e) => setWithdraw(e.target.value)} /></div>
+      </div>
+      <Button onClick={save} disabled={busy}>{busy ? "Saving…" : "Save exchange rates"}</Button>
+    </div>
+  );
+}
+
 function BettingLimits({ settings }: { settings: AppSettings }) {
   const queryClient = useQueryClient();
   const [minStake, setMinStake] = useState("");

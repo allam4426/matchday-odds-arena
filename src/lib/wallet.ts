@@ -12,6 +12,8 @@ export type WalletSummary = {
   total_withdrawals_minor: number;
   open_stakes_minor: number;
   net_winnings_minor: number;
+  /** Wallet currency: MVR or USDT. */
+  currency?: string;
 };
 
 export function useWalletSummary() {

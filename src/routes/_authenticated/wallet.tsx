@@ -92,7 +92,8 @@ function Stat({ label, value, accent, hint }: { label: string; value: React.Reac
 
 function Overview() {
   const { data: w } = useWalletSummary();
-  const { currency } = useSettings();
+  const settings = useSettings();
+  const currency = w?.currency ?? settings.currency;
   const m = (v?: number) => <Money minor={v ?? 0} currency={currency} />;
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4">

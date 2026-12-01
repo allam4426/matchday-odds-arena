@@ -69,6 +69,10 @@ export type AppSettings = {
   max_combo_odds: number;
   /** Combo odds above this value are smoothly reduced. */
   combo_reduce_from: number;
+  /** MVR per 1 USDT when USDT is converted into an MVR wallet. */
+  usdt_convert_rate: number;
+  /** MVR per 1 USDT paid out on withdrawals. */
+  usdt_withdraw_rate: number;
   restricted_countries: string[];
   bank_details: BankDetails;
   bank_accounts: BankAccount[];
@@ -87,6 +91,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   min_stake_minor: 5000,
   max_stake_minor: 100_000,
   max_payout_minor: 2_500_000,
+  usdt_convert_rate: 20.5,
+  usdt_withdraw_rate: 21,
   max_combo_selections: 12,
   max_combo_odds: 100,
   combo_reduce_from: 10,
