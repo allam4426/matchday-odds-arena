@@ -15,6 +15,14 @@ import { syncSportsNow } from "@/lib/sports-sync.functions";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
+  head: () => ({ meta: [
+    { title: "Operations Overview | Pitchside Admin" },
+    { name: "description", content: "Review sportsbook activity, payment queues and ledger reconciliation." },
+    { property: "og:title", content: "Operations Overview | Pitchside Admin" },
+    { property: "og:description", content: "Sportsbook operations, payment queues and reconciliation." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AdminOverview,
 });
 

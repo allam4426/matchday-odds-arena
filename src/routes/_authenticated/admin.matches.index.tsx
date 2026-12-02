@@ -18,6 +18,14 @@ import { parseRpcError } from "@/lib/betting";
 import { useCompetitions } from "@/lib/sportsbook";
 
 export const Route = createFileRoute("/_authenticated/admin/matches/")({
+  head: () => ({ meta: [
+    { title: "Matches & Odds Desk | Pitchside Admin" },
+    { name: "description", content: "Manage sportsbook fixtures, market availability and trading odds." },
+    { property: "og:title", content: "Matches & Odds Desk | Pitchside Admin" },
+    { property: "og:description", content: "Fixture management and sportsbook trading." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AdminMatches,
 });
 

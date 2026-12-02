@@ -19,6 +19,14 @@ import { useSettings } from "@/lib/settings";
 import { WITHDRAWAL_STATUS_LABEL } from "@/lib/wallet";
 
 export const Route = createFileRoute("/_authenticated/admin/withdrawals")({
+  head: () => ({ meta: [
+    { title: "Withdrawal Reviews | Pitchside Admin" },
+    { name: "description", content: "Review withdrawal requests and record confirmed customer payments." },
+    { property: "og:title", content: "Withdrawal Reviews | Pitchside Admin" },
+    { property: "og:description", content: "Review and track customer withdrawal payments." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AdminWithdrawals,
 });
 

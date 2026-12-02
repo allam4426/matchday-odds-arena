@@ -18,6 +18,14 @@ import { Money } from "@/components/Money";
 import { BANK_PRESETS, type AppSettings, type BankAccount, useSettings } from "@/lib/settings";
 
 export const Route = createFileRoute("/_authenticated/admin/settings")({
+  head: () => ({ meta: [
+    { title: "Bank & House Settings | Pitchside Admin" },
+    { name: "description", content: "Manage deposit bank accounts, exchange rates and sportsbook house limits." },
+    { property: "og:title", content: "Bank & House Settings | Pitchside Admin" },
+    { property: "og:description", content: "Bank accounts, exchange rates and house settings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AdminSettings,
 });
 

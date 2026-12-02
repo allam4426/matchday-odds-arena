@@ -14,6 +14,10 @@ export const Route = createFileRoute("/_authenticated/admin/players")({
     meta: [
       { title: "Players & Balances | Pitchside Admin" },
       { name: "description", content: "Player balances and account status." },
+      { property: "og:title", content: "Players & Balances | Pitchside Admin" },
+      { property: "og:description", content: "Player balances and account status." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

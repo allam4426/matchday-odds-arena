@@ -16,6 +16,14 @@ import { parseRpcError } from "@/lib/betting";
 import { matchQuery, type Market, type MatchStatus } from "@/lib/sportsbook";
 
 export const Route = createFileRoute("/_authenticated/admin/matches/$id")({
+  head: () => ({ meta: [
+    { title: "Match Trading & Settlement | Pitchside Admin" },
+    { name: "description", content: "Review match scores, update market odds and settle verified outcomes." },
+    { property: "og:title", content: "Match Trading & Settlement | Pitchside Admin" },
+    { property: "og:description", content: "Match scores, market trading and verified settlement." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AdminMatch,
 });
 
