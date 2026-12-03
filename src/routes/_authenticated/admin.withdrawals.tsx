@@ -41,6 +41,7 @@ const NEXT: Record<string, WStatus[]> = {
 type Row = {
   id: string; reference: string; amount_minor: number; bank_name: string; account_name: string; account_number: string;
   status: string; payment_reference: string | null; review_note: string | null; created_at: string;
+  method: string; crypto_symbol: string | null; crypto_network: string | null; crypto_amount: number | null; crypto_rate: number | null;
   profile: { username: string; full_name: string } | null;
 };
 
@@ -98,7 +99,7 @@ function AdminWithdrawals() {
                 <td className="px-3 py-2 text-xs">{format(new Date(r.created_at), "d MMM HH:mm")}</td>
                 <td className="px-3 py-2">{r.profile?.username}</td>
                 <td className="px-3 py-2 font-mono font-semibold"><Money minor={r.amount_minor} currency={currency} /></td>
-                <td className="px-3 py-2 text-xs">{r.bank_name} {maskAccount(r.account_number)}</td>
+                <td className="px-3 py-2 text-xs">{r.method === "crypto" ? `${r.crypto_amount} ${r.crypto_symbol} · ${r.crypto_network}` : `${r.bank_name} ${maskAccount(r.account_number)}`}</td>
                 <td className="px-3 py-2"><StatusBadge status={r.status} label={WITHDRAWAL_STATUS_LABEL[r.status]} /></td>
                 <td className="px-3 py-2 text-right"><Button size="sm" variant="secondary" onClick={() => { setActive(r); setNote(""); setPayRef(""); }}>Review</Button></td>
               </tr>
@@ -118,10 +119,21 @@ function AdminWithdrawals() {
                 <p>Legal name: <b>{active.profile?.full_name}</b></p>
                 <p>Status: <StatusBadge status={active.status} /></p>
               </div>
-              <div className="rounded border border-border bg-surface p-2 font-mono text-xs">
-                {active.bank_name} · {active.account_name} · {active.account_number}
-              </div>
-              {active.account_name.trim().toLowerCase() !== (active.profile?.full_name ?? "").trim().toLowerCase() && (
+              {active.method === "crypto" ? (
+                <div className="space-y-2 rounded border border-primary/30 bg-primary/5 p-2 text-xs">
+                  <p>Send <b className="font-mono">{active.crypto_amount} {active.crypto_symbol}</b> on <b>{active.crypto_network}</b> (rate {active.crypto_rate} {currency})</p>
+                  <div className="flex items-center gap-2">
+                    <span className="min-w-0 flex-1 break-all font-mono">{active.account_number}</span>
+                    <Button size="sm" variant="secondary" onClick={() => { navigator.clipboard.writeText(active.account_number); toast.success("Address copied"); }}>Copy</Button>
+                  </div>
+                  <p className="text-muted-foreground">Enter the blockchain TXID as the payment reference when marking it paid.</p>
+                </div>
+              ) : (
+                <div className="rounded border border-border bg-surface p-2 font-mono text-xs">
+                  {active.bank_name} · {active.account_name} · {active.account_number}
+                </div>
+              )}
+              {active.method !== "crypto" && active.account_name.trim().toLowerCase() !== (active.profile?.full_name ?? "").trim().toLowerCase() && (
                 <p className="text-xs text-warning">Account holder name differs from the customer's legal name.</p>
               )}
               {NEXT[active.status] && can("finance") ? (

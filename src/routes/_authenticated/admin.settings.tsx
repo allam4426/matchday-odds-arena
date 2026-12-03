@@ -15,12 +15,13 @@ import { parseRpcError } from "@/lib/betting";
 import { combinedOdds } from "@/lib/betting";
 import { formatMoney, minorToInput, parseMoneyToMinor } from "@/lib/money";
 import { Money } from "@/components/Money";
+import { CryptoWalletManager } from "@/components/admin/CryptoWalletManager";
 import { BANK_PRESETS, type AppSettings, type BankAccount, useSettings } from "@/lib/settings";
 
 export const Route = createFileRoute("/_authenticated/admin/settings")({
   head: () => ({ meta: [
     { title: "Bank & House Settings | Pitchside Admin" },
-    { name: "description", content: "Manage deposit bank accounts, exchange rates and sportsbook house limits." },
+    { name: "description", content: "Manage deposit bank accounts, crypto wallets, exchange rates and sportsbook house limits." },
     { property: "og:title", content: "Bank & House Settings | Pitchside Admin" },
     { property: "og:description", content: "Bank accounts, exchange rates and house settings." },
     { property: "og:type", content: "website" },
@@ -74,6 +75,7 @@ function AdminSettings() {
     <div className="max-w-2xl space-y-3">
       <BettingLimits settings={settings} />
       <ExchangeRates settings={settings} />
+      <CryptoWalletManager settings={settings} />
       <div className="flex items-center justify-between gap-2 pt-4">
         <div>
           <h1 className="font-semibold">Deposit bank accounts</h1>

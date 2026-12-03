@@ -42,6 +42,23 @@ export function visibleCryptoWallets(s: AppSettings): CryptoWallet[] {
   return (s.crypto_wallets ?? []).filter((w) => w.visible && w.address.trim() && Number(w.mvr_rate) > 0);
 }
 
+/** Returns the first problem with an admin's crypto wallet list, or null when it can be saved. */
+export function validateCryptoWallets(list: CryptoWallet[]): string | null {
+  const ids = new Set<string>();
+  for (const w of list) {
+    const label = w.symbol.trim() || w.name.trim() || "new coin";
+    if (ids.has(w.id)) return `Duplicate wallet "${label}".`;
+    ids.add(w.id);
+    if (!(Number.isFinite(w.min_amount) && w.min_amount >= 0)) return `Minimum for ${label} must be 0 or more.`;
+    if (!w.visible) continue;
+    if (!w.symbol.trim() || !w.name.trim() || !w.network.trim()) return `Fill in coin, name and network for ${label}, or hide it.`;
+    const address = w.address.replace(/\s/g, "");
+    if (address.length < 20 || address.length > 120) return `Enter a valid ${label} wallet address, or hide it.`;
+    if (!(Number.isFinite(w.mvr_rate) && w.mvr_rate > 0)) return `Rate for ${label} must be above 0.`;
+  }
+  return null;
+}
+
 /** Convert MVR minor units to a coin amount at the wallet's rate (6 decimals). */
 export function minorToCrypto(minor: number, rate: number): number {
   if (!rate || rate <= 0) return 0;

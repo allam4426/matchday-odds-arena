@@ -44,6 +44,11 @@ type Row = {
   review_note: string | null;
   reviewed_at: string | null;
   created_at: string;
+  method: string;
+  crypto_symbol: string | null;
+  crypto_network: string | null;
+  crypto_amount: number | null;
+  crypto_rate: number | null;
   profile: { username: string; email: string | null } | null;
 };
 
@@ -180,7 +185,7 @@ function AdminDeposits() {
       <div className="overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full min-w-[720px] text-sm">
           <thead className="bg-surface text-left text-xs uppercase text-muted-foreground">
-            <tr><th className="px-3 py-2">Date</th><th className="px-3 py-2">User</th><th className="px-3 py-2">Amount</th><th className="px-3 py-2">Bank ref</th><th className="px-3 py-2">Status</th><th className="px-3 py-2" /></tr>
+            <tr><th className="px-3 py-2">Date</th><th className="px-3 py-2">User</th><th className="px-3 py-2">Amount</th><th className="px-3 py-2">Reference / TXID</th><th className="px-3 py-2">Status</th><th className="px-3 py-2" /></tr>
           </thead>
           <tbody className="divide-y divide-border">
             {(data ?? []).length === 0 && <tr><td colSpan={6} className="p-4 text-muted-foreground">No deposits.</td></tr>}
@@ -189,7 +194,7 @@ function AdminDeposits() {
                 <td className="px-3 py-2 text-xs">{format(new Date(r.created_at), "d MMM HH:mm")}</td>
                 <td className="px-3 py-2">{r.profile?.username}<span className="block text-xs text-muted-foreground">{r.profile?.email}</span></td>
                 <td className="px-3 py-2 font-mono font-semibold"><Money minor={r.amount_minor} currency={currency} /></td>
-                <td className="px-3 py-2 font-mono text-xs">{r.bank_reference}{r.flagged_duplicate && <span className="ml-1 font-sans font-semibold text-destructive">Duplicate ref</span>}</td>
+                <td className="px-3 py-2 font-mono text-xs">{r.method === "crypto" && <span className="mr-1 rounded bg-primary/15 px-1 py-0.5 font-sans text-[10px] font-bold text-primary">{r.crypto_amount} {r.crypto_symbol}</span>}<span className="break-all">{r.bank_reference}</span>{r.flagged_duplicate && <span className="ml-1 font-sans font-semibold text-destructive">Duplicate ref</span>}</td>
                 <td className="px-3 py-2"><StatusBadge status={r.status} label={DEPOSIT_STATUS_LABEL[r.status]} /></td>
                 <td className="px-3 py-2 text-right"><Button size="sm" variant="secondary" onClick={() => open(r)}>Review</Button></td>
               </tr>
@@ -206,9 +211,15 @@ function AdminDeposits() {
               <div className="grid grid-cols-2 gap-2">
                 <p>User: <b>{active.profile?.username}</b></p>
                 <p>Amount: <b className="font-mono"><Money minor={active.amount_minor} currency={currency} /></b></p>
-                <p className="min-w-0 break-all">Bank ref: <b className="font-mono">{active.bank_reference}</b></p>
+                <p className="min-w-0 break-all">{active.method === "crypto" ? "TXID" : "Bank ref"}: <b className="font-mono">{active.bank_reference}</b></p>
                 <p>Status: <StatusBadge status={active.status} /></p>
               </div>
+              {active.method === "crypto" && (
+                <div className="rounded border border-primary/30 bg-primary/5 p-2 text-xs">
+                  <p>Crypto: <b className="font-mono">{active.crypto_amount} {active.crypto_symbol}</b> on <b>{active.crypto_network}</b> at {active.crypto_rate} {currency} each</p>
+                  <p className="mt-1 text-muted-foreground">Check the TXID on the {active.crypto_network} blockchain explorer: it must reach your wallet with this amount before you approve.</p>
+                </div>
+              )}
               {active.flagged_duplicate && <p className="rounded bg-destructive/10 p-2 text-destructive">Another request uses this bank reference. Check for a reused slip.</p>}
               {active.user_note && <p className="text-muted-foreground">Customer note: {active.user_note}</p>}
               <div className="rounded border border-border bg-surface p-2">
