@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppShell } from "@/components/layout/AppShell";
+import { AutoSync } from "@/components/layout/AutoSync";
 import { RealityCheck } from "@/components/layout/RealityCheck";
 import { RealtimeSync } from "@/components/layout/RealtimeSync";
 import { BetSlipProvider } from "@/components/betslip/bet-slip-context";
@@ -132,6 +133,7 @@ function RootComponent() {
               <Outlet />
             </AppShell>
             <RealtimeSync />
+            <AutoSync />
             <RealityCheck />
             <Toaster position="top-center" richColors />
           </TooltipProvider>

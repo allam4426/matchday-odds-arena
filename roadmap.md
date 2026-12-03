@@ -11,7 +11,7 @@
 - [ ] Admin: bets, users/roles, audit log, settings pages (backend functions exist; screens not built yet)
 - [ ] End-to-end check while signed in (not yet run)
 - [x] Staff login page + admin bank settings page
-- [ ] (Blocked: needs sports-data API key from user) Real fixtures, automatic live scores and odds
+- [x] Real football-data.org fixtures and visitor-driven automatic scores, odds, and bet settlement every minute
 - [x] Speed: light match lists (main bet types only), Today/Tomorrow/All filters, "Show more" paging, batched live refreshes
 - [x] Staff login by category + super-admin Staff page
 - [x] Day 1: smooth combo-odds reduction (no hard cap), admin-set max payout (25,000 MVR) and min stake (50 MVR), bet slip crests/gray Draw ball/LIVE tag, live-status sync fix

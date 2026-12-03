@@ -18,3 +18,4 @@
 - Back-office section visibility per staff role and staff-login categories are defined once in src/lib/staff.ts — UI only; every RPC still re-checks the role server-side.
 - Combo odds are reduced by the combo_total_odds DB function (threshold from system_settings.combo_reduce_from); src/lib/betting.ts combinedOdds mirrors it for display — change both together so the slip matches what the server pays.
 - Deposit review uses an authenticated server function to call the atomic financial RPC before Storage API cleanup; authorize finance staff and read the receipt path from the finalized deposit, so retries never re-credit wallets or delete arbitrary files.
+- Automatic sports refresh is triggered by open pages and claimed in system_settings before calling the provider — prevents concurrent visitors from duplicate syncs while keeping matches and settlement current without admin clicks.

@@ -1,9 +1,11 @@
+import { AUTO_SYNC_INTERVAL_MS } from "@/lib/auto-sync";
+
 /**
  * Visitor-driven background sync with football-data.org.
  * Any open page asks for a refresh; at most one sync runs per interval,
  * claimed atomically in system_settings so concurrent visitors never double-sync.
  */
-export const AUTO_SYNC_INTERVAL_SEC = 60;
+export const AUTO_SYNC_INTERVAL_SEC = AUTO_SYNC_INTERVAL_MS / 1000;
 const CLAIM_KEY = "auto_sync_claim";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
