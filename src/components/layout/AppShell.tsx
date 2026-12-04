@@ -18,6 +18,7 @@ import {
 import { BetSlip } from "@/components/betslip/BetSlip";
 import { useBetSlip } from "@/components/betslip/bet-slip-context";
 import { SportsNav } from "@/components/layout/SportsNav";
+import { SupportChat } from "@/components/support/SupportChat";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -344,6 +345,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </button>
       )}
 
+      {!isAdmin && !isAuthPage && <SupportChat />}
       {!isAdmin && <MobileBottomNav />}
     </div>
   );

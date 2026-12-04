@@ -24,7 +24,7 @@ export const ROLE_LABEL: Record<AppRole, string> = Object.fromEntries(
 ) as Record<AppRole, string>;
 
 export type AdminNavItem = {
-  to: "/admin" | "/admin/matches" | "/admin/deposits" | "/admin/withdrawals" | "/admin/users" | "/admin/players" | "/admin/settings" | "/admin/staff";
+  to: "/admin" | "/admin/matches" | "/admin/deposits" | "/admin/withdrawals" | "/admin/users" | "/admin/players" | "/admin/settings" | "/admin/staff" | "/admin/support";
   label: string;
   exact?: boolean;
   roles: AppRole[] | "all";
@@ -38,6 +38,7 @@ export const ADMIN_NAV: AdminNavItem[] = [
   { to: "/admin/withdrawals", label: "Withdrawals", roles: ["super_admin", "finance_admin", "auditor"] },
   { to: "/admin/users", label: "Registrations", roles: ["super_admin", "support_agent"] },
   { to: "/admin/players", label: "Players & balances", roles: ["super_admin", "finance_admin", "support_agent", "auditor"] },
+  { to: "/admin/support", label: "Support chat", roles: ["super_admin", "support_agent"] },
   { to: "/admin/settings", label: "Bank settings", roles: ["super_admin", "finance_admin"] },
   { to: "/admin/staff", label: "Staff", roles: ["super_admin"] },
 ];
