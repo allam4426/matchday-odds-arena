@@ -9,7 +9,9 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { parseRpcError } from "@/lib/betting";
-import { BOT_TOPICS, botReply } from "@/lib/support-bot";
+import { BOT_TOPICS } from "@/lib/support-bot";
+import { askSupportAI } from "@/lib/support-ai.functions";
+import { useServerFn } from "@tanstack/react-start";
 import { cn } from "@/lib/utils";
 
 export type SupportMessage = { id: string; sender: string; body: string; created_at: string };
@@ -28,7 +30,7 @@ export function MessageBubble({ m, mine }: { m: SupportMessage; mine: boolean })
       >
         {!mine && (
           <span className="mb-0.5 block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-            {m.sender === "bot" ? "Assistant" : m.sender === "agent" ? "Support agent" : "Player"}
+            {m.sender === "bot" ? "AI assistant" : m.sender === "agent" ? "Support agent" : "Player"}
           </span>
         )}
         {m.body}
@@ -44,6 +46,8 @@ export function SupportChat() {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+  const askAI = useServerFn(askSupportAI);
+  const [thinking, setThinking] = useState(false);
 
   const thread = useQuery({
     queryKey: ["support-thread", user?.id],
@@ -91,10 +95,16 @@ export function SupportChat() {
       const { error } = await supabase.rpc("support_send", { _thread: threadId, _body: msg, _as: "user" });
       if (error) throw error;
       setText("");
-      if (thread.data?.status === "bot") {
-        await supabase.rpc("support_send", { _thread: threadId, _body: botReply(msg), _as: "bot" });
-      }
       await refresh();
+      if (thread.data?.status === "bot") {
+        setThinking(true);
+        try {
+          await askAI({ data: { threadId } });
+        } finally {
+          setThinking(false);
+        }
+        await refresh();
+      }
     } catch (e) {
       toast.error(parseRpcError(e as never).message);
     } finally {
@@ -143,7 +153,7 @@ export function SupportChat() {
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-bold">Pitchside Support</p>
               <p className="text-[11px] text-muted-foreground">
-                {status === "agent" ? "Chatting with an agent" : status === "waiting" ? "Waiting for an agent…" : "Assistant · instant answers"}
+                {status === "agent" ? "Chatting with an agent" : status === "waiting" ? "Waiting for an agent…" : "AI assistant · instant answers"}
               </p>
             </div>
             {threadId && (
@@ -171,6 +181,7 @@ export function SupportChat() {
                 {(messages.data ?? []).map((m) => (
                   <MessageBubble key={m.id} m={m} mine={m.sender === "user"} />
                 ))}
+                {thinking && <p className="text-xs text-muted-foreground">AI assistant is typing…</p>}
                 {status === "bot" && (
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {BOT_TOPICS.map((t) => (
