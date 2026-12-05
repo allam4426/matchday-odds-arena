@@ -6,7 +6,7 @@ const labels = (roles: Parameters<typeof navFor>[0]) => navFor(roles).map((n) =>
 
 describe("staff categories", () => {
   it("finance staff see only payment sections", () => {
-    expect(labels(["finance_admin"])).toEqual(["Overview", "Deposits", "Withdrawals", "Bank settings"]);
+    expect(labels(["finance_admin"])).toEqual(["Overview", "Deposits", "Withdrawals", "Players & balances", "Bank settings"]);
   });
 
   it("sports traders see matches but not payments or staff", () => {
@@ -14,7 +14,7 @@ describe("staff categories", () => {
   });
 
   it("support agents see registrations", () => {
-    expect(labels(["support_agent"])).toEqual(["Overview", "Registrations"]);
+    expect(labels(["support_agent"])).toEqual(["Overview", "Registrations", "Players & balances", "Support chat"]);
   });
 
   it("only super admins see the Staff page", () => {
