@@ -291,6 +291,7 @@ export type Database = {
           back_path: string | null
           created_at: string
           document_type: string
+          documents_removed_at: string | null
           front_path: string
           id: string
           review_note: string | null
@@ -305,6 +306,7 @@ export type Database = {
           back_path?: string | null
           created_at?: string
           document_type: string
+          documents_removed_at?: string | null
           front_path: string
           id?: string
           review_note?: string | null
@@ -318,6 +320,7 @@ export type Database = {
           back_path?: string | null
           created_at?: string
           document_type?: string
+          documents_removed_at?: string | null
           front_path?: string
           id?: string
           review_note?: string | null

@@ -2,6 +2,14 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
+export const approveIdentity = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ id: z.string().uuid(), note: z.string().max(1000), savedToDevice: z.boolean(), retry: z.boolean() }))
+  .handler(async ({ data, context }) => {
+    const { approveAndCleanupIdentity, identityReviewPorts } = await import("@/lib/identity-review.server");
+    return approveAndCleanupIdentity(data.id, data.note, data.savedToDevice, data.retry, identityReviewPorts(context.supabase, context.userId));
+  });
+
 export const listIdentityReviews = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(z.object({ status: z.enum(["pending", "approved", "reupload"]), page: z.number().int().min(0).max(100000) }))

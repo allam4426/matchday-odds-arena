@@ -1,0 +1,2 @@
+alter table public.identity_verifications add column documents_removed_at timestamptz;
+comment on column public.identity_verifications.documents_removed_at is 'Storage cleanup completion timestamp; verification and audit records are retained.';
