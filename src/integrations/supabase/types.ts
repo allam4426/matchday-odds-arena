@@ -286,6 +286,57 @@ export type Database = {
           },
         ]
       }
+      identity_verifications: {
+        Row: {
+          back_path: string | null
+          created_at: string
+          document_type: string
+          front_path: string
+          id: string
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          back_path?: string | null
+          created_at?: string
+          document_type: string
+          front_path: string
+          id?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          back_path?: string | null
+          created_at?: string
+          document_type?: string
+          front_path?: string
+          id?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "identity_verifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ledger_entries: {
         Row: {
           amount_minor: number
@@ -1071,6 +1122,10 @@ export type Database = {
         Args: { _decision: string; _id: string; _note: string }
         Returns: undefined
       }
+      admin_review_identity: {
+        Args: { _decision: string; _id: string; _note?: string }
+        Returns: undefined
+      }
       admin_set_market_status: {
         Args: {
           _market: string
@@ -1202,6 +1257,14 @@ export type Database = {
           _bank_reference: string
           _note?: string
           _slip_path: string
+        }
+        Returns: string
+      }
+      submit_identity_verification: {
+        Args: {
+          _back_path?: string
+          _document_type: string
+          _front_path: string
         }
         Returns: string
       }

@@ -14,7 +14,7 @@ describe("staff categories", () => {
   });
 
   it("support agents see registrations", () => {
-    expect(labels(["support_agent"])).toEqual(["Overview", "Registrations", "Players & balances", "Support chat"]);
+    expect(labels(["support_agent"])).toEqual(["Overview", "Registrations", "Identity verification", "Players & balances", "Support chat"]);
   });
 
   it("only super admins see the Staff page", () => {

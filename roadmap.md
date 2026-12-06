@@ -19,5 +19,7 @@
 - [x] Day 2b-1: crypto wallet manager & review (admin settings, deposits, withdrawals)
 - [ ] Day 2b-2: cross-deposit warning, live support chat (bot → agent)
 - [ ] Day 3: registration KYC documents, email OTP, username login, final checks, source ZIP
+- [x] Account identity uploads and private admin verification desk with approve / request re-upload.
+- [ ] Identity upload/review signed-in verification (blocked: user-managed Supabase cannot mint a test session).
 - [x] Deposit receipts: device download and automatic cleanup after approve/reject; preserve financial records; 9 cleanup tests passed.
 - [ ] Deposit receipt signed-in download/review verification (blocked: user-managed Supabase does not provide a test session).

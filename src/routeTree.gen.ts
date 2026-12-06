@@ -26,6 +26,7 @@ import { Route as CompetitionIdRouteImport } from './routes/competition.$id'
 import { Route as MatchIdRouteImport } from './routes/match.$id'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminDepositsRouteImport } from './routes/_authenticated/admin.deposits'
+import { Route as AuthenticatedAdminKycRouteImport } from './routes/_authenticated/admin.kyc'
 import { Route as AuthenticatedAdminPlayersRouteImport } from './routes/_authenticated/admin.players'
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
 import { Route as AuthenticatedAdminStaffRouteImport } from './routes/_authenticated/admin.staff'
@@ -121,6 +122,11 @@ const AuthenticatedAdminDepositsRoute =
     path: '/deposits',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminKycRoute = AuthenticatedAdminKycRouteImport.update({
+  id: '/kyc',
+  path: '/kyc',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminPlayersRoute =
   AuthenticatedAdminPlayersRouteImport.update({
     id: '/players',
@@ -189,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/competition/$id': typeof CompetitionIdRoute
   '/match/$id': typeof MatchIdRoute
   '/admin/deposits': typeof AuthenticatedAdminDepositsRoute
+  '/admin/kyc': typeof AuthenticatedAdminKycRoute
   '/admin/players': typeof AuthenticatedAdminPlayersRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/staff': typeof AuthenticatedAdminStaffRoute
@@ -215,6 +222,7 @@ export interface FileRoutesByTo {
   '/competition/$id': typeof CompetitionIdRoute
   '/match/$id': typeof MatchIdRoute
   '/admin/deposits': typeof AuthenticatedAdminDepositsRoute
+  '/admin/kyc': typeof AuthenticatedAdminKycRoute
   '/admin/players': typeof AuthenticatedAdminPlayersRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/staff': typeof AuthenticatedAdminStaffRoute
@@ -244,6 +252,7 @@ export interface FileRoutesById {
   '/competition/$id': typeof CompetitionIdRoute
   '/match/$id': typeof MatchIdRoute
   '/_authenticated/admin/deposits': typeof AuthenticatedAdminDepositsRoute
+  '/_authenticated/admin/kyc': typeof AuthenticatedAdminKycRoute
   '/_authenticated/admin/players': typeof AuthenticatedAdminPlayersRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/_authenticated/admin/staff': typeof AuthenticatedAdminStaffRoute
@@ -273,6 +282,7 @@ export interface FileRouteTypes {
     | '/competition/$id'
     | '/match/$id'
     | '/admin/deposits'
+    | '/admin/kyc'
     | '/admin/players'
     | '/admin/settings'
     | '/admin/staff'
@@ -299,6 +309,7 @@ export interface FileRouteTypes {
     | '/competition/$id'
     | '/match/$id'
     | '/admin/deposits'
+    | '/admin/kyc'
     | '/admin/players'
     | '/admin/settings'
     | '/admin/staff'
@@ -327,6 +338,7 @@ export interface FileRouteTypes {
     | '/competition/$id'
     | '/match/$id'
     | '/_authenticated/admin/deposits'
+    | '/_authenticated/admin/kyc'
     | '/_authenticated/admin/players'
     | '/_authenticated/admin/settings'
     | '/_authenticated/admin/staff'
@@ -475,6 +487,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminDepositsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/kyc': {
+      id: '/_authenticated/admin/kyc'
+      path: '/kyc'
+      fullPath: '/admin/kyc'
+      preLoaderRoute: typeof AuthenticatedAdminKycRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/players': {
       id: '/_authenticated/admin/players'
       path: '/players'
@@ -543,6 +562,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminDepositsRoute: typeof AuthenticatedAdminDepositsRoute
+  AuthenticatedAdminKycRoute: typeof AuthenticatedAdminKycRoute
   AuthenticatedAdminPlayersRoute: typeof AuthenticatedAdminPlayersRoute
   AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
   AuthenticatedAdminStaffRoute: typeof AuthenticatedAdminStaffRoute
@@ -556,6 +576,7 @@ interface AuthenticatedAdminRouteChildren {
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminDepositsRoute: AuthenticatedAdminDepositsRoute,
+  AuthenticatedAdminKycRoute: AuthenticatedAdminKycRoute,
   AuthenticatedAdminPlayersRoute: AuthenticatedAdminPlayersRoute,
   AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
   AuthenticatedAdminStaffRoute: AuthenticatedAdminStaffRoute,

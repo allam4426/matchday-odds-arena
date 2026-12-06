@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Identity documents live in private kyc-documents storage; owner submissions and support-only reviews use atomic RPCs with audit records, never browser status updates — prevents self-verification and preserves review history.
 - All money, betting, settlement and admin actions run in SECURITY DEFINER Postgres functions (place_bet, submit_deposit, admin_*); the browser calls them via supabase.rpc and never writes balances or statuses directly — keeps every financial change atomic and server-validated.
 - Money is stored as integer minor units; every wallet movement inserts one immutable ledger_entries row with a unique reference — guarantees exactly-once credits/debits.
 - Server functions raise errors as "CODE|message"; the UI parses them with parseRpcError.

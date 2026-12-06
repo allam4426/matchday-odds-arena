@@ -5,6 +5,7 @@ import { format } from "date-fns";
 import { toast } from "sonner";
 
 import { StatusBadge } from "@/components/status-badge";
+import { IdentityVerification } from "@/components/identity-verification";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -46,6 +47,7 @@ function AccountPage() {
     <div className="mx-auto max-w-3xl space-y-4">
       <h1 className="font-display text-3xl font-black uppercase">Account</h1>
       <ProfileCard />
+      <IdentityVerification />
       <LimitsCard />
       <BreakCard />
     </div>
